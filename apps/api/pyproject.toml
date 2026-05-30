@@ -1,0 +1,34 @@
+[project]
+name = "bookhunter-api"
+version = "0.1.0"
+description = "BookHunter FastAPI backend"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic",
+  "argon2-cffi",
+  "beautifulsoup4",
+  "email-validator",
+  "fastapi",
+  "httpx",
+  "psycopg[binary]",
+  "pydantic-settings",
+  "PyJWT",
+  "python-multipart",
+  "redis",
+  "SQLAlchemy",
+  "uvicorn[standard]"
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["app", "tests"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]

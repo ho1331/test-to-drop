@@ -1,0 +1,28 @@
+# Deploy: https://render.com/docs/blueprint-spec
+# 1. Create a free Postgres database at https://neon.tech
+# 2. In Render dashboard → New → Blueprint → connect this repo
+# 3. Set BOOKHUNTER_DATABASE_URL to your Neon connection string (see docs/demo-deploy.md)
+
+services:
+  - type: web
+    name: bookhunter-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: apps/api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: BOOKHUNTER_ENVIRONMENT
+        value: production
+      - key: BOOKHUNTER_DATABASE_URL
+        sync: false
+      - key: BOOKHUNTER_SECRET_KEY
+        generateValue: true
+      - key: BOOKHUNTER_REFRESH_SECRET_KEY
+        generateValue: true
+      - key: BOOKHUNTER_RATE_LIMIT_ENABLED
+        value: "true"
+      - key: BOOKHUNTER_AUTH_RATE_LIMIT_PER_MINUTE
+        value: "20"
